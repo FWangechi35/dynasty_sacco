@@ -2,13 +2,13 @@
 
 {% block title %}Home{% endblock %}
 
+{% block banner %}
+    <div class="banner">
+        <stong>Notice:</stong> online booking is coming soon. For now, call us on 0712345678 to reserve your seat.
+    </div>
+{% endblock %}
+
 {% block content %}
-  <h1>Welcome, {{ user.first_name|default:user.username }}!</h1>
-  <p>We're glad to have you at Dynasty Sacco. Travel across Kenya with comfort and safety.</p>
-
-
-<div class="homemessage">
-    <h1><strong>DYNASTY SACCO BOOKING WEBSITE</strong></h1>
-</div>
-
+    <h1>welcome, {{user.fist_name|defaul:user.username}}</h1>
+    <p>we're glad to have you at dynasty sacco. Travel across kenya with comfort and safety.</p>
 {% endblock %}
