@@ -2,13 +2,64 @@
 
 {% block title %}Home{% endblock %}
 
-{% block banner %}
-    <div class="banner">
-        <stong>Notice:</stong> online booking is coming soon. For now, call us on 0712345678 to reserve your seat.
-    </div>
+{% block content %}
+    <h1>Welcome, {{ user.first_name|default:user.username }}!</h1>
+    <p>We're glad to have you at Dynasty Sacco. Travel across Kenya with comfort and safety.</p>
 {% endblock %}
 
-{% block content %}
-    <h1>welcome, {{user.fist_name|defaul:user.username}}</h1>
-    <p>we're glad to have you at dynasty sacco. Travel across kenya with comfort and safety.</p>
+{% block banner %}
+    <div class="banner">
+     <p><strong>OFFICIAL DYNASTY SACCO BOOKING WEBSITE</strong></p> 
+     <p>Dynasty Sacco is an online booking platform for Dynasty Sacco Buses.</p> 
+     <p>We are located all over the country and we are schedule oriented.</p>     
+    </div>
+
+<div class="search-card">
+  <h2>Search for a bus</h2>
+
+  <form method="get" action="{% url 'home' %}" class="search-form">
+    <label>From
+      <select name="origin" required>
+        <option value="">Select town</option>
+        {% for t in towns %}
+          <option value="{{ t }}" {% if t == origin %}selected{% endif %}>{{ t }}</option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <label>To
+      <select name="destination" required>
+        <option value="">Select town</option>
+        {% for t in towns %}
+          <option value="{{ t }}" {% if t == destination %}selected{% endif %}>{{ t }}</option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <label>Travel date
+      <input type="date" name="date" value="{{ date }}" required>
+    </label>
+
+    <button type="submit">Search buses</button>
+  </form>
+
+  {% if trips is not None %}
+    {% for trip in trips %}
+      <div class="trip">
+        <div>
+          <strong>{{ trip.origin }} → {{ trip.destination }}</strong><br>
+          {{ trip.departure_time|time:"H:i" }} · Bus {{ trip.bus_number }}
+        </div>
+        <strong class="fare">KSh {{ trip.fare }}</strong>
+        <a href="{% url 'book_seat' trip.id %}">Book seat</a>
+      </div>
+    {% empty %}
+      <p>No buses found for that route and date.</p>
+    {% endfor %}
+  {% endif %}
+</div>
+ 
+
+    <!-- Add more items below by copying the div above -->
+
 {% endblock %}

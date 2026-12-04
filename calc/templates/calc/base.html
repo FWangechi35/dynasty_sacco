@@ -32,15 +32,13 @@
       box-shadow: 0 8px 30px rgba(0,0,0,.35);
       overflow: hidden;
     }
-    .banner{
-        max-width: 1000px;
-        margin: 0 auto 16px;
-        padding: 14px 18px;
-        background: rgba(255,255,255,.96);
-        color: #14532d;
-        border-left: 5px solid #16a34a;
-        border-radius: 10px;
-        box-shadow: 0 6px 24px rgba(0,0,0,.35);
+    .banner {
+      max-width: 1000px;
+      margin: 16px auto 0;
+      padding: 14px 18px;
+      color: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 6px 24px rgba(0,0,0,.35);
     }
     nav {
       display: flex;
@@ -82,10 +80,83 @@
       .spacer { display: none; }
       .logout { margin-left: auto; }
     }
+    .search-card {
+  max-width: 1000px;
+  margin: 16px auto 0;
+  padding: 24px;
+  background: #fff;
+  color: #0f172a;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(0,0,0,.35);
+}
+.search-card h2 { margin: 0 0 16px; color: #0a1f44; }
+.search-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  align-items: end;
+}
+.search-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: .85rem;
+  font-weight: 600;
+  color: #475569;
+}
+.search-form select,
+.search-form input,
+.search-form button {
+  width: 100%;
+  height: 46px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 1rem;
+}
+.search-form select,
+.search-form input {
+  padding: 0 12px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+}
+.search-form select:focus,
+.search-form input:focus {
+  outline: 3px solid rgba(22,163,74,.3);
+  border-color: #16a34a;
+}
+.search-form button {
+  border: 0;
+  background: #16a34a;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+.search-form button:hover { background: #15803d; }
+.trip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  line-height: 1.6;
+}
+.fare { color: #16a34a; font-size: 1.1rem; }
+
+.trip a {
+  padding: 10px 16px;
+  background: #0a1f44;
+  color: #fff;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+}
   </style>
 </head>
 <body>
-    {% block banner %}{% endblock %}
   <div class="box">
     <nav>
       <a class="logo" href="{% url 'home' %}">
@@ -111,5 +182,7 @@
       {% block content %}{% endblock %}
     </div>
   </div>
+
+  {% block banner %}{% endblock %}
 </body>
 </html>

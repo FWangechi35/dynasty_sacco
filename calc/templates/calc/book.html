@@ -1,0 +1,49 @@
+{% extends 'calc/base.html' %}
+{% block title %}Book a seat{% endblock %}
+
+{% block content %}
+<style>
+  .bus { width: 320px; max-width: 100%; margin: 20px auto; padding: 18px; border: 3px solid #0a1f44; border-radius: 40px 40px 16px 16px; background: #f8fafc; }
+  .front { display: flex; justify-content: space-between; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 2px dashed #cbd5e1; font-weight: 600; color: #475569; }
+  .seats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .seat { position: relative; cursor: pointer; }
+  .seat input { position: absolute; opacity: 0; }
+  .seat span { display: flex; align-items: center; justify-content: center; height: 44px; border: 2px solid #16a34a; border-radius: 10px 10px 5px 5px; background: #fff; color: #0f172a; font-weight: 700; }
+  .seat input:checked + span { background: #16a34a; color: #fff; }
+  .seat input:focus-visible + span { outline: 3px solid #0a1f44; }
+  .seat input:disabled + span { background: #cbd5e1; border-color: #94a3b8; color: #64748b; cursor: not-allowed; }
+  .confirm { display: block; width: 320px; max-width: 100%; margin: 0 auto; padding: 13px; border: 0; border-radius: 8px; background: #0a1f44; color: #fff; font-size: 1rem; font-weight: 700; cursor: pointer; }
+  .key { text-align: center; }
+</style>
+
+<h1>{{ trip.origin }} → {{ trip.destination }}</h1>
+<p>{{ trip.travel_date }} at {{ trip.departure_time|time:"H:i" }} · Bus {{ trip.bus_number }} · KSh {{ trip.fare }}</p>
+
+{% if booked %}
+  <p><strong>Seat {{ booked.seat_number }} is booked for you.</strong></p>
+{% endif %}
+{% if error %}<p><strong>{{ error }}</strong></p>{% endif %}
+
+<form method="post">
+  {% csrf_token %}
+  <div class="bus">
+    <div class="front"><span>Door</span><span>Driver</span></div>
+    <div class="seats">
+      {% for s in seats %}
+        <label class="seat" style="grid-row: {{ s.row }}; grid-column: {{ s.col }};">
+          <input type="radio" name="seat" value="{{ s.number }}" required {% if s.taken %}disabled{% endif %}>
+          <span>{{ s.number }}</span>
+        </label>
+      {% endfor %}
+    </div>
+  </div>
+
+  <p class="key">White: available · Green: your choice · Grey: taken</p>
+
+  {% if full %}
+    <p class="key"><strong>This bus is fully booked.</strong></p>
+  {% else %}
+    <button type="submit" class="confirm">Confirm booking</button>
+  {% endif %}
+</form>
+{% endblock %}
