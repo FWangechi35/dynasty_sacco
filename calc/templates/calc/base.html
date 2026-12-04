@@ -1,0 +1,104 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="{% static 'calc/logo-mark.svg' %}" type="image/svg+xml">
+  <title>{% block title %}Home{% endblock %} | Dynasty Sacco</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, sans-serif;
+      background-color: #0a1f44;
+      background-image:
+        linear-gradient(rgba(10,31,68,.55), rgba(10,31,68,.75)),
+        url("{% static 'calc/bg.png' %}");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: #fff;
+      margin: 0;
+      min-height: 100vh;
+      padding: 20px 16px;
+    }
+    .box {
+      background: #fff;
+      color: #0f172a;
+      max-width: 1000px;
+      margin: 0 auto;
+      border-radius: 14px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.35);
+      overflow: hidden;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 20px;
+      border-bottom: 1px solid #e2e8f0;
+      flex-wrap: wrap;
+    }
+    .logo { display: flex; align-items: center; margin-right: 20px; text-decoration: none; }
+    .logo img { display: block; height: 46px; width: auto; }
+    .links { display: flex; gap: 4px; flex-wrap: wrap; }
+    .links a {
+      padding: 8px 14px;
+      border-radius: 8px;
+      color: #334155;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: .95rem;
+    }
+    .links a:hover { background: #e2e8f0; }
+    .links a.active { background: #0a1f44; color: #fff; }
+    .spacer { flex: 1; }
+    .logout {
+      padding: 9px 18px;
+      background: #dc2626;
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: .95rem;
+    }
+    .logout:hover { background: #b91c1c; }
+    .content { padding: 32px 24px; }
+    .content h1 { margin: 0 0 8px; color: #0a1f44; font-size: 1.8rem; }
+    .content p { margin: 0; color: #475569; line-height: 1.6; }
+    @media (max-width: 640px) {
+      .spacer { display: none; }
+      .logout { margin-left: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <nav>
+      <a class="logo" href="{% url 'home' %}">
+        <img src="{% static 'calc/logo.svg' %}" alt="Dynasty Sacco">
+      </a>
+
+      <div class="links">
+        <a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a>
+        <a href="{% url 'parcels' %}" class="{% if request.resolver_match.url_name == 'parcels' %}active{% endif %}">Parcels</a>
+        <a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">About us</a>
+        <a href="{% url 'contacts' %}" class="{% if request.resolver_match.url_name == 'contacts' %}active{% endif %}">Contacts</a>
+      </div>
+
+      <div class="spacer"></div>
+
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="logout">Logout</button>
+      </form>
+    </nav>
+
+    <div class="content">
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+</body>
+</html>

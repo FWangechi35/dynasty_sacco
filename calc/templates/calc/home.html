@@ -1,0 +1,14 @@
+{% extends 'calc/base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+  <h1>Welcome, {{ user.first_name|default:user.username }}!</h1>
+  <p>We're glad to have you at Dynasty Sacco. Travel across Kenya with comfort and safety.</p>
+
+
+<div class="homemessage">
+    <h1><strong>DYNASTY SACCO BOOKING WEBSITE</strong></h1>
+</div>
+
+{% endblock %}
