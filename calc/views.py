@@ -2,6 +2,8 @@ from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect
 from .forms import RegisterForm
+from .models import Parcel
+from django.utils import timezone
 
 
 def landing(request):
@@ -42,6 +44,14 @@ def about(request):
 @login_required
 def contacts(request):
     return render(request, 'calc/contacts.html')
+
+@login_required(login_url="/")
+def dashboard(request):
+    bookings = (Booking.objects.filter(user=request.user)
+                .select_related("trip").order_by("-trip__travel_date"))
+    parcels = Parcel.objects.filter(sender=request.user).order_by("-created")
+    return render(request, "calc/dashboard.html", {"bookings": bookings, "parcels": parcels, "today": timezone.localdate()})
+
 
 from django.shortcuts import render
 from django.utils.dateparse import parse_date

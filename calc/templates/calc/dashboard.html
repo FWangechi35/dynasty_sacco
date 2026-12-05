@@ -1,0 +1,46 @@
+{% extends 'calc/base.html' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard</title>
+</head>
+{% block banner %}
+<body>
+     <h1>Welcome, {{ user.first_name|default:user.username }}!</h1>
+     <p>Here, you will find your bookings and track your parcels!</p>
+    <div class="track">
+        <h2>Your Bookings</h2>
+        {% for b in bookings %}
+          <div class="trip">
+            <div>
+                <strong>{{ b.trip.origin }} -> {{b.trip.destination }}</strong><br>
+                {{ b.trip.travel_date}} . {{b.trip.departure_time|time:"H:i" }} . Seat {{ b.seat_number}} . Bus {{ b.trip.bus_number }}
+            </div>
+            <span class="status status-{% if b.tritravel_date < today %}past{% else %}upcoming{% endif %}">
+                {% if b.trip.travel_date < today %} Completed{% else %}Upcoming{% endif %}
+            </span>
+          </div>
+        {% empty %}
+          <p> You have no bookings yet!</p>
+        {% endfor %}
+
+        <h2>Your Parcels</h2>
+        {% for p in parcels %}
+        <div class="trip">
+            <div>
+                <strong>{{ p.tracking_code }}</strong> . {{ p.origin }} . {{p.destination}}<br>
+                {{ p.description }}
+            </div>
+            <span class="status status-{{ p.status }}">{{ p.get_status_display }}</span>
+        </div>
+        {% empty %}
+        <p>You have no parcels yet!</p>
+        {% endfor %}
+    </div>
+
+
+    </body>
+</html>
+{% endblock %}
